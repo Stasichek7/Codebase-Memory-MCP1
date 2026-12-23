@@ -69,6 +69,12 @@ measurement. This experimental backend analyzes Python source only. The existing
 `architecture_map` is an additional graph view: it reports module fan-in and
 fan-out and identifies groups of circular imports.
 
+### Short terminal commands
+
+`cbm-py` answers common questions in plain text from the same Python index:
+`find NAME`, `impact FILE`, `risk [FILE ...]`, `map`, `health` and
+`setup vscode|claude`. Add `--root PATH` for another folder or `--json` for JSON.
+
 ## Supported platforms
 
 | OS      | Architecture |

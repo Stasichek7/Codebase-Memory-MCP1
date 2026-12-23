@@ -1,10 +1,31 @@
 # codebase-memory-mcp: local code intelligence for AI agents via MCP
 
-> **Fork migration target.** This fork targets a full Python implementation of
-> the server and CBM Lens features, with Python comprising at least 90% of
-> first-party executable source bytes. The current core is native C, and the
-> experimental Python backend provides Python-only repository analysis. The full
-> port remains to be implemented. See the [migration status and acceptance plan](docs/PYTHON_MIGRATION.md).
+> **This is a fork** of [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) (MIT).
+> It adds a Python server for Python repositories and short terminal commands.
+
+## Added in this fork
+
+```bash
+pip install ./pkg/pypi
+
+cbm-py find main        # where is this function?
+cbm-py impact app.py    # what depends on this file?
+cbm-py risk             # how risky are my uncommitted changes?
+cbm-py map              # most used modules and circular imports
+cbm-py setup vscode     # print the MCP settings for VS Code
+```
+
+The commands need Python 3.8 or newer and read the current folder. You do not need
+the C server or a configuration file. They cover Python code only.
+
+[What the fork changes and how it works](docs/FORK.md) ·
+[Plan for a full Python version](docs/PYTHON_MIGRATION.md) (not finished)
+
+---
+
+## Original project
+
+Everything below is the upstream documentation and describes the C server.
 
 [![GitHub Release](https://img.shields.io/github/v/release/DeusData/codebase-memory-mcp?style=flat&color=blue)](https://github.com/DeusData/codebase-memory-mcp/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)

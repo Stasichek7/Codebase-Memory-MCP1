@@ -33,6 +33,7 @@ Repository = "https://github.com/DeusData/codebase-memory-mcp"
 Issues = "https://github.com/DeusData/codebase-memory-mcp/issues"
 
 [project.scripts]
+cbm-py = "codebase_memory_mcp.python_backend.quick:main"
 codebase-memory-mcp = "codebase_memory_mcp:main"
 codebase-memory-mcp-python = "codebase_memory_mcp.python_backend:main"
 
