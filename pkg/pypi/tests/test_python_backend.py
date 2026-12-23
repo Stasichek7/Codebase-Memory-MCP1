@@ -49,6 +49,23 @@ class RepositoryIndexTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
+    def test_resolves_packages_below_a_source_folder(self):
+        for name in ("lib/src/tool/__init__.py", "one/twin/__init__.py", "two/twin/__init__.py"):
+            (self.root / name).parent.mkdir(parents=True)
+            (self.root / name).write_text("", encoding="utf-8")
+        (self.root / "lib/src/tool/core.py").write_text("VALUE = 1\n", encoding="utf-8")
+        (self.root / "lib/src/tool/api.py").write_text("from .core import VALUE\n", encoding="utf-8")
+        (self.root / "tests/test_tool.py").write_text(
+            "import twin\nfrom tool.api import VALUE\n", encoding="utf-8"
+        )
+        index = RepositoryIndex(self.root)
+        self.assertIn(
+            "tests/test_tool.py",
+            index.dependency_impact("lib/src/tool/core.py")["transitive_dependents"],
+        )
+        # Two packages share the name "twin", so neither may be guessed.
+        self.assertFalse([path for path in index.files["tests/test_tool.py"].imports if "twin" in path])
+
     def test_indexes_symbols_and_local_imports(self):
         matches = self.index.search_symbols("execute")
         self.assertEqual(matches[0]["qualified_name"], "Worker.execute")

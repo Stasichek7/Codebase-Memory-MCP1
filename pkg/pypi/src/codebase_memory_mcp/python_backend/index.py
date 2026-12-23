@@ -91,6 +91,26 @@ def _module_name(relative_path: Path) -> str:
     return ".".join(parts)
 
 
+def _add_package_names(modules: Dict[str, str]) -> None:
+    """Add the names used in imports for packages below folders such as src/.
+
+    The import name starts at the topmost folder that has an __init__.py file.
+    A name that fits more than one file is left out instead of being guessed.
+    """
+    files = set(modules.values())
+    names = {}
+    for path in files:
+        relative = Path(path)
+        top = relative.parent
+        while top.parts and (top / "__init__.py").as_posix() in files:
+            top = top.parent
+        if top.parts and top != relative.parent:
+            names.setdefault(_module_name(relative.relative_to(top)), []).append(path)
+    for name, paths in names.items():
+        if len(paths) == 1:
+            modules.setdefault(name, paths[0])
+
+
 def _inside_root(path: Path, root: Path) -> bool:
     try:
         path.relative_to(root)
@@ -217,6 +237,7 @@ class RepositoryIndex:
                 self.files[relative_name] = record
                 modules[_module_name(relative)] = relative_name
 
+        _add_package_names(modules)
         _resolve_imports(self.files, modules)
 
     def search_symbols(self, query: str, limit: int = 20) -> List[dict]:
